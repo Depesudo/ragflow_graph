@@ -25,7 +25,7 @@ FA 按关键词查 graph 子图，PR 按关键词查 Wiki 标题和详情；两�
 
 ## 本地验证
 
-Python 3.12 环境执行 `pip install -r requirements.txt` 后运行 `python -m unittest -v test_service`。测试启动临时模拟 RAGFlow 与真实 HTTP/MCP 服务并发送请求，无需真实密钥。若开发机设置了全局代理，应将本地回环地址排除在代理之外。容器构建、企业 DSH、真实 Graph/Wiki 数据、模型生成质量和重排服务均需在目标环境联调。
+Python 3.12 环境执行 `pip install -r requirements.txt` 后运行 `python -m unittest -v test_service`。测试启动临时模拟 RAGFlow 与真实 HTTP/MCP 服务并发送请求，无需真实密钥。测试期间会临时清除测试进程内的 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 及小写形式，确保本地 HTTP、MCP 和模拟上游均直连。容器构建、企业 DSH、真实 Graph/Wiki 数据、模型生成质量和重排服务均需在目标环境联调。
 
 ## 后续接权限的位置
 

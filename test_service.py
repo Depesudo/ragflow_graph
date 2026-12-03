@@ -8,6 +8,7 @@ import threading
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 from urllib.parse import urlsplit
 
 import httpx
@@ -57,6 +58,12 @@ class Fixture(BaseHTTPRequestHandler):
 class Integration(unittest.IsolatedAsyncioTestCase):
     @classmethod
     def setUpClass(cls):
+        # All test traffic stays on loopback, including MCP and the child service.
+        cls.enterClassContext(patch.dict(os.environ))
+        for name in ("http_proxy", "https_proxy", "all_proxy"):
+            os.environ.pop(name, None)
+            os.environ.pop(name.upper(), None)
+
         upstream = ThreadingHTTPServer(("127.0.0.1", 0), Fixture)
         threading.Thread(target=upstream.serve_forever, daemon=True).start()
         cls.addClassCleanup(upstream.server_close)
