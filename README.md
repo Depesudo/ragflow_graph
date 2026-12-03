@@ -31,6 +31,10 @@ Python 3.12 环境执行 `pip install -r requirements.txt` 后运行 `python -m 
 
 在 HTTP/MCP 入口取得可信身份，将授权范围传入 Engine；在原文检索、产物回源、模型上下文及引用返回处执行文档授权。本版本没有按人区分权限。正式验收可用同一问题及两名权限不同的用户对照。
 
+## 接口联调
+
+另一位智能体可按[接口测试指南](docs/api-test-guide.md)执行真实检索、MCP 工具调用并回传脱敏结果。
+
 ## 开发与进度
 
 - [开发方案](docs/development-plan.md)记录架构、范围和分阶段验收目标。
