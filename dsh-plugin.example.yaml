@@ -1,0 +1,6 @@
+- id: mcp-ragflow
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: ragflow
+    transport: streamable-http
+    url: http://127.0.0.1:8765/mcp
